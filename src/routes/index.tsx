@@ -1,24 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const SITE_HOME = "/site/index.html";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Crosswind Management Services LLP | Recruitment, Staffing & E-Publishing" },
+      {
+        name: "description",
+        content:
+          "Crosswind Management Services LLP is a technology-enabled partner for recruitment, staffing, digitalization and e-publishing services.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: "Crosswind Management Services LLP" },
+      {
+        property: "og:description",
+        content:
+          "Recruitment, staffing, digitalization and e-publishing services that build stronger teams and better content.",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Crosswind Management Services LLP" },
+      {
+        name: "twitter:description",
+        content:
+          "Recruitment, staffing, digitalization and e-publishing services that build stronger teams and better content.",
+      },
+    ],
+    links: [{ rel: "canonical", href: SITE_HOME }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  useEffect(() => {
+    window.location.replace(SITE_HOME);
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="flex min-h-screen items-center justify-center bg-background text-foreground">
+      <p>
+        Loading <a href={SITE_HOME}>Crosswind Management Services</a>&hellip;
+      </p>
     </div>
   );
 }
