@@ -194,3 +194,14 @@ p{margin:0 0 1rem}
   .flow-arrow{transform:rotate(90deg);text-align:center}
   .cta-banner{padding:2rem 1.4rem}
 }
+
+/* Imagery */
+.media{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(11,37,69,.18);background:var(--gray-50)}
+.media img{display:block;width:100%;height:100%;object-fit:cover}
+.media--hero{margin-bottom:1rem;aspect-ratio:16/10}
+.media--tall{aspect-ratio:4/3}
+.media--wide{aspect-ratio:21/9}
+.media--frame::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,37,69,.32),rgba(59,138,230,.06) 55%,transparent)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split--reverse .media{order:2}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:1.6rem}.split--reverse .media{order:0}}
